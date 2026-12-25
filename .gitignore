@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+*.log
+.DS_Store
+DreamHome-complete-with-demo/
+DreamHome-complete-with-demo.zip

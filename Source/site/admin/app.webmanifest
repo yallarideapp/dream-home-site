@@ -1,0 +1,55 @@
+{
+  "id": "/admin/",
+  "name": "إدارة دريم هوم",
+  "short_name": "إدارة دريم",
+  "description": "طلبات المتجر ومنتجاته وأسعاره.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#f4f4f8",
+  "theme_color": "#171936",
+  "icons": [
+    {
+      "src": "/assets/brand/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/admin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الطلبات",
+      "url": "/admin/#orders",
+      "icons": [
+        {
+          "src": "/assets/brand/admin-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "المنتجات والأسعار",
+      "url": "/admin/#products",
+      "icons": [
+        {
+          "src": "/assets/brand/admin-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
