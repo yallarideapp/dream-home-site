@@ -16,6 +16,7 @@ import { homePage, street } from './home.js';
 import { house, startLights, stopLights, lightRoom, pauseLights, fitHouse } from './light.js';
 import { city } from './city.js';
 import { measurement } from './measurement.js';
+import { WHOLE } from '../../shared/whole.js';
 
 // Accounts: on the live site they are the server's, in the demo they stay in this browser.
 if (__MODE__ === 'live') require('./shopper/shopper-live.js'); else require('./shopper/shopper-demo.js');
@@ -89,7 +90,9 @@ const product = (id) => content.products.find((p) => p.id === id && !p.hidden);
 const category = (id) => content.categories.find((c) => c.id === id);
 const handleOf = () => (S().instagram.match(/instagram\.com\/([A-Za-z0-9._]+)/) || [])[1] || '';
 // Files are named without a leading slash. The live site needs one, because its pages live at different depths.
-const src = (path) => (LIVE && !path.startsWith('data:') ? `/${path}` : path);
+const whole = (s) => (typeof s === 'string' && s.startsWith('assets/products/') && route?.name !== 'home' && WHOLE.has(s.slice(16)) ? `assets/whole/${s.slice(16)}` : s); // the photo as the shop posted it, on every page but the home page
+const srcOf = (path) => (LIVE && !path.startsWith('data:') ? `/${path}` : path);
+const src = (s) => srcOf(whole(s));
 const img = (path, alt, cls = '') => (path ? `<img class="${cls}" src="${esc(src(path))}" alt="${esc(alt)}" width="600" height="600" loading="lazy" decoding="async">` : `<span class="noimg ${cls}">${logoMark(56)}</span>`);
 const bagCount = () => bag.reduce((n, l) => n + l.qty, 0);
 const fold = (s) => latinDigits(String(s || '')).toLowerCase().replace(/[\u064b-\u065f\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
@@ -503,6 +506,7 @@ function setLanguage() {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 }
 function render(focusHeading = false) {
+  document.documentElement.dataset.at = route.name; // the style sheet shows photos whole on every page but the home page
   setLanguage();
   setTitle();
   stopLights();

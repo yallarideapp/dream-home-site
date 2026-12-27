@@ -775,3 +775,10 @@ a.pg:not(.is-on):active::before{opacity:.4;transition-duration:.05s}
 @media (max-width:860px){.sa-people li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0}.sa-people li>*{grid-column:1/-1;justify-self:start}.sa-people li>b{grid-column:1}.sa-people li>.sa-link{grid-row:1;grid-column:2;padding:0}}
 /* accounts: this shop's colours */
 .sa,.sa-line{--sa-main:var(--red,var(--brand));--sa-line:#b9bacb;--sa-soft:rgba(23,25,54,.07);--sa-muted:var(--ink-2,var(--muted));--sa-round:4px;--sa-main-ink:#fff;--sa-field:#fff;--sa-field-ink:var(--ink)}
+
+/* ---------- photos are shown whole ----------
+   A product's photo is the picture the shop posted, uncut: in the lists, on its own page and in the bag (Jafar, 27 Dec 2026).
+   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page keeps its own shapes. */
+:root{--pic:1}
+html:not([data-at=home]) .win-pane img{aspect-ratio:var(--pic);height:auto;object-fit:contain}
+.item-pane>img{height:auto;aspect-ratio:auto;object-fit:contain}
