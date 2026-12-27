@@ -778,7 +778,14 @@ a.pg:not(.is-on):active::before{opacity:.4;transition-duration:.05s}
 
 /* ---------- photos are shown whole ----------
    A product's photo is the picture the shop posted, uncut: in the lists, on its own page and in the bag (Jafar, 27 Dec 2026).
-   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page keeps its own shapes. */
+   --pic is the shape of its place in the lists: the shape most of this shop's photos have. The home page follows the same rule: its shapes hold the whole photo. */
 :root{--pic:1}
-html:not([data-at=home]) .win-pane img{aspect-ratio:var(--pic);height:auto;object-fit:contain}
+.win-pane img{aspect-ratio:var(--pic);height:auto;object-fit:contain}
 .item-pane>img{height:auto;aspect-ratio:auto;object-fit:contain}
+/* -- the home page: its shapes hold the whole photo -- */
+.room img,.unit-pic img,.bar-pic img,.storey img{object-fit:contain}
+.is-attic .room img{object-position:50% 50%}
+.lantern-pic{padding-block-start:23%}
+.lantern-pic img{object-fit:contain}
+html[dir=rtl] .storey img{object-position:0 50%}
+html[dir=ltr] .storey img{object-position:100% 50%}

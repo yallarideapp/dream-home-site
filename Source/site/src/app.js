@@ -90,7 +90,7 @@ const product = (id) => content.products.find((p) => p.id === id && !p.hidden);
 const category = (id) => content.categories.find((c) => c.id === id);
 const handleOf = () => (S().instagram.match(/instagram\.com\/([A-Za-z0-9._]+)/) || [])[1] || '';
 // Files are named without a leading slash. The live site needs one, because its pages live at different depths.
-const whole = (s) => (typeof s === 'string' && s.startsWith('assets/products/') && route?.name !== 'home' && WHOLE.has(s.slice(16)) ? `assets/whole/${s.slice(16)}` : s); // the photo as the shop posted it, on every page but the home page
+const whole = (s) => (typeof s === 'string' && s.startsWith('assets/products/') && WHOLE.has(s.slice(16)) ? `assets/whole/${s.slice(16)}` : s); // the photo as the shop posted it, on every page
 const srcOf = (path) => (LIVE && !path.startsWith('data:') ? `/${path}` : path);
 const src = (s) => srcOf(whole(s));
 const img = (path, alt, cls = '') => (path ? `<img class="${cls}" src="${esc(src(path))}" alt="${esc(alt)}" width="600" height="600" loading="lazy" decoding="async">` : `<span class="noimg ${cls}">${logoMark(56)}</span>`);
@@ -506,7 +506,7 @@ function setLanguage() {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 }
 function render(focusHeading = false) {
-  document.documentElement.dataset.at = route.name; // the style sheet shows photos whole on every page but the home page
+  document.documentElement.dataset.at = route.name; // the style sheet knows which page it is on
   setLanguage();
   setTitle();
   stopLights();
